@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark-800 text-white font-sans antialiased;
+    background: linear-gradient(135deg, #050508 0%, #0a0a12 40%, #0d0916 100%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track { @apply bg-dark-700; }
+  ::-webkit-scrollbar-thumb { @apply bg-primary-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-primary-500; }
+}
+
+@layer components {
+  /* Glass card */
+  .card {
+    @apply rounded-2xl border border-white/5 bg-white/[0.03] backdrop-blur-sm shadow-glass;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover {
+    @apply shadow-glass-hover;
+  }
+  .card-interactive {
+    @apply card cursor-pointer;
+  }
+  .card-interactive:hover {
+    @apply -translate-y-0.5 shadow-glass-hover;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark-800 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-primary text-white px-6 py-3 focus:ring-primary-500 shadow-glow-purple;
+  }
+  .btn-primary:hover:not(:disabled) {
+    @apply brightness-110 shadow-glow-purple scale-[1.02];
+  }
+  .btn-secondary {
+    @apply btn border border-white/10 bg-white/5 text-white px-6 py-3 hover:bg-white/10 focus:ring-primary-500;
+  }
+  .btn-danger {
+    @apply btn bg-gradient-expense text-white px-4 py-2 text-sm focus:ring-expense;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-sm;
+  }
+  .btn-icon {
+    @apply btn p-2 rounded-lg bg-white/5 hover:bg-white/10 focus:ring-primary-500;
+  }
+
+  /* Form inputs */
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder-white/30
+           focus:border-primary-500 focus:ring-1 focus:ring-primary-500 focus:outline-none
+           transition-colors duration-200;
+  }
+  .input-label {
+    @apply block text-sm font-medium text-white/70 mb-1.5;
+  }
+  .input-error {
+    @apply text-expense text-xs mt-1;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+  .badge-income  { @apply badge bg-income/20 text-income border border-income/30; }
+  .badge-expense { @apply badge bg-expense/20 text-expense border border-expense/30; }
+  .badge-xp      { @apply badge bg-xp-500/20 text-xp-400 border border-xp-500/30; }
+  .badge-level   { @apply badge bg-primary-500/20 text-primary-300 border border-primary-500/30; }
+
+  /* XP Bar */
+  .xp-bar-track {
+    @apply h-3 w-full rounded-full bg-dark-600 overflow-hidden;
+  }
+  .xp-bar-fill {
+    @apply h-full rounded-full bg-gradient-xp transition-all duration-700 ease-out animate-pulse-xp;
+  }
+
+  /* Page layout */
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .page-header {
+    @apply mb-8;
+  }
+  .page-title {
+    @apply text-3xl font-display font-bold text-white;
+  }
+  .page-subtitle {
+    @apply text-white/50 mt-1;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply card p-6 space-y-2;
+  }
+  .stat-label {
+    @apply text-sm font-medium text-white/50 uppercase tracking-wider;
+  }
+  .stat-value {
+    @apply text-3xl font-display font-bold;
+  }
+
+  /* Character avatar */
+  .character-avatar {
+    @apply flex items-center justify-center rounded-2xl text-4xl
+           bg-gradient-to-br from-primary-600/20 to-primary-900/20
+           border border-primary-500/20;
+  }
+
+  /* Loading spinner */
+  .spinner {
+    @apply w-6 h-6 border-2 border-white/20 border-t-primary-500 rounded-full animate-spin;
+  }
+
+  /* Table */
+  .table-row {
+    @apply border-b border-white/5 hover:bg-white/[0.02] transition-colors duration-150;
+  }
+  .table-cell {
+    @apply px-4 py-3 text-sm;
+  }
+  .table-header {
+    @apply px-4 py-3 text-left text-xs font-semibold text-white/40 uppercase tracking-wider;
+  }
+}
+
+/* Recharts customization */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(10,10,18,0.95) !important;
+  border: 1px solid rgba(139,92,246,0.2) !important;
+  border-radius: 12px !important;
+  color: white !important;
+}
+.recharts-cartesian-grid line { stroke: rgba(255,255,255,0.04) !important; }
+.recharts-text { fill: rgba(255,255,255,0.5) !important; font-size: 12px; }
