@@ -153,3 +153,50 @@
 }
 .recharts-cartesian-grid line { stroke: rgba(255,255,255,0.04) !important; }
 .recharts-text { fill: rgba(255,255,255,0.5) !important; font-size: 12px; }
+
+/* ── Character Sprite Animations ─────────────────────────────────────────── */
+
+/* Idle: flutuação suave infinita */
+@keyframes character-idle {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* Enter: slide vindo de baixo + fade in */
+@keyframes character-enter {
+  0%   { transform: translateY(40px) scale(0.9); opacity: 0; }
+  60%  { transform: translateY(-6px) scale(1.03); opacity: 1; }
+  100% { transform: translateY(0px) scale(1); opacity: 1; }
+}
+
+/* React: pulo rápido (ganhou XP, level up, etc.) */
+@keyframes character-react {
+  0%   { transform: translateY(0px) scale(1); }
+  20%  { transform: translateY(-20px) scale(1.08); }
+  40%  { transform: translateY(0px) scale(0.97); }
+  60%  { transform: translateY(-10px) scale(1.03); }
+  80%  { transform: translateY(0px) scale(1); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+/* Glow pulsante ao redor do personagem selecionado */
+@keyframes character-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(139,92,246,0.3), 0 0 40px rgba(139,92,246,0.1); }
+  50%       { box-shadow: 0 0 30px rgba(139,92,246,0.6), 0 0 60px rgba(139,92,246,0.2); }
+}
+
+.animate-character-idle {
+  animation: character-idle 3s ease-in-out infinite;
+}
+
+.animate-character-enter {
+  animation: character-enter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-character-react {
+  animation: character-react 0.7s ease-in-out forwards;
+}
+
+.animate-character-glow {
+  animation: character-glow 2s ease-in-out infinite;
+}

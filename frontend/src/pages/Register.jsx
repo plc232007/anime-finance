@@ -3,20 +3,21 @@ import { Link, useNavigate } from 'react-router-dom'
 import { authAPI } from '../services/api'
 import { useAuth } from '../hooks/useAuth'
 import toast from 'react-hot-toast'
+import CharacterSprite from '../components/CharacterSprite'
 
 const CHARACTER_DETAILS = {
-  naruto:  { avatar: '🍥', desc: 'Nunca desiste. Transforma obstáculos em combustível para crescer.', style: 'Agitado e motivado' },
-  mikasa:  { avatar: '⚔️', desc: 'Metódica e precisa. Analisa cada centavo com frieza estratégica.', style: 'Direto e calculista' },
-  goku:    { avatar: '🐉', desc: 'Sempre buscando o próximo nível. Cada meta é um novo desafio.', style: 'Entusiasmado e simples' },
-  rem:     { avatar: '🌸', desc: 'Dedicada e cuidadosa. Planeja cada passo com amor e atenção.', style: 'Gentil e encorajador' },
-  levi:    { avatar: '🗡️', desc: 'Eficiência acima de tudo. Zero tolerância para desperdício.', style: 'Seco e assertivo' },
+  naruto: { desc: 'Nunca desiste. Transforma obstáculos em combustível para crescer.', style: 'Agitado e motivado' },
+  goku:   { desc: 'Sempre buscando o próximo nível. Cada meta é um novo desafio.', style: 'Entusiasmado e simples' },
+  levi:   { desc: 'Eficiência acima de tudo. Zero tolerância para desperdício.', style: 'Seco e assertivo' },
+  luffy:  { desc: 'Despreocupado e alegre. Vai ser o Rei dos Piratas das finanças.', style: 'Descontraído e animado' },
+  light:  { desc: 'Gênio estrategista. Cada centavo tem um plano calculado.', style: 'Intelectual e calculista' },
 }
 
 export default function Register() {
   const { login } = useAuth()
   const navigate = useNavigate()
   const [step, setStep] = useState(1) // 1 = dados, 2 = personagem
-  const [form, setForm] = useState({ email: '', password: '', password2: '', name: '', character: '' })
+  const [form, setForm] = useState({ email: '', password: '', password2: '', username: '', character: '' })
   const [loading, setLoading] = useState(false)
   const [characters, setCharacters] = useState([])
 
@@ -49,7 +50,8 @@ export default function Register() {
       await authAPI.register({
         email: form.email,
         password: form.password,
-        name: form.name,
+        password_confirm: form.password2,
+        username: form.username,
         character: form.character,
       })
       await login({ email: form.email, password: form.password })
@@ -101,8 +103,9 @@ export default function Register() {
                 <input
                   className="input"
                   placeholder="Como você quer ser chamado?"
-                  value={form.name}
-                  onChange={e => setForm({ ...form, name: e.target.value })}
+                  value={form.username}
+                  onChange={e => setForm({ ...form, username: e.target.value })}
+                  required
                 />
               </div>
 
@@ -151,37 +154,50 @@ export default function Register() {
               <h2 className="font-display text-xl font-bold text-white mb-2">Escolha seu personagem</h2>
               <p className="text-white/40 text-sm mb-6">Seu guia nessa jornada financeira épica</p>
 
-              <div className="space-y-3">
-                {Object.entries(CHARACTER_DETAILS).map(([id, info]) => (
+              {/* Preview do personagem selecionado */}
+              {form.character && (
+                <div className="flex flex-col items-center mb-6 animate-character-enter">
+                  <CharacterSprite
+                    character={form.character}
+                    size="xl"
+                    animation="idle"
+                    className="animate-character-glow rounded-2xl"
+                  />
+                  <p className="text-white/50 text-xs mt-2 text-center max-w-xs">
+                    {CHARACTER_DETAILS[form.character]?.desc}
+                  </p>
+                </div>
+              )}
+
+              {/* Grid de seleção */}
+              <div className="grid grid-cols-5 gap-2 mb-6">
+                {Object.entries(CHARACTER_DETAILS).map(([id]) => (
                   <button
                     key={id}
                     type="button"
                     onClick={() => setForm({ ...form, character: id })}
                     className={`
-                      w-full text-left p-4 rounded-xl border transition-all duration-200
+                      flex flex-col items-center gap-1 p-2 rounded-xl border transition-all duration-200
                       ${form.character === id
-                        ? 'border-primary-500/50 bg-primary-600/10 shadow-glow-purple'
-                        : 'border-white/5 bg-white/[0.02] hover:bg-white/5 hover:border-white/10'
+                        ? 'border-primary-500/60 bg-primary-600/15 shadow-glow-purple scale-105'
+                        : 'border-white/5 bg-white/[0.02] hover:bg-white/5 hover:border-white/15'
                       }
                     `}
                   >
-                    <div className="flex items-center gap-4">
-                      <span className="text-3xl">{info.avatar}</span>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2">
-                          <span className="font-semibold text-white capitalize">{id}</span>
-                          {form.character === id && (
-                            <span className="badge-level text-[10px]">Selecionado ✓</span>
-                          )}
-                        </div>
-                        <p className="text-xs text-white/50 mt-0.5">{info.desc}</p>
-                      </div>
-                    </div>
+                    <CharacterSprite
+                      character={id}
+                      size="sm"
+                      animation="none"
+                    />
+                    <span className="text-[10px] text-white/60 capitalize font-medium">{id}</span>
+                    {form.character === id && (
+                      <span className="text-[9px] text-primary-400">✓</span>
+                    )}
                   </button>
                 ))}
               </div>
 
-              <div className="flex gap-3 mt-6">
+              <div className="flex gap-3">
                 <button
                   type="button"
                   onClick={() => setStep(1)}

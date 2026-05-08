@@ -12,7 +12,7 @@ const CHARACTERS = [
 ]
 
 export default function Login() {
-  const { login } = useAuth()
+  const { login, devLogin } = useAuth()
   const navigate = useNavigate()
   const [form, setForm] = useState({ email: '', password: '' })
   const [loading, setLoading] = useState(false)
@@ -146,6 +146,17 @@ export default function Login() {
               Criar personagem
             </Link>
           </p>
+
+          {/* ── DEV BYPASS ── remover antes de produção ── */}
+          <div className="mt-6 pt-6 border-t border-white/5">
+            <button
+              type="button"
+              onClick={() => { devLogin(); navigate('/dashboard') }}
+              className="w-full py-2.5 px-4 rounded-xl border border-dashed border-yellow-500/40 text-yellow-400/70 text-sm hover:bg-yellow-500/5 hover:border-yellow-500/60 hover:text-yellow-400 transition-all duration-200"
+            >
+              🛠️ Entrar sem login (modo dev)
+            </button>
+          </div>
         </div>
       </div>
     </div>

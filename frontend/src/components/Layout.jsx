@@ -1,6 +1,7 @@
 import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { useState } from 'react'
+import CharacterSprite from './CharacterSprite'
 
 const NAV_ITEMS = [
   { to: '/dashboard',    icon: '⚔️',  label: 'Dashboard' },
@@ -59,14 +60,19 @@ export default function Layout() {
         {/* Character card */}
         {user && (
           <div className="p-4 mx-4 mt-4 rounded-2xl bg-gradient-card border border-white/5">
+            {/* Personagem em destaque */}
+            <div className="flex justify-center mb-3">
+              <CharacterSprite
+                character={user.character}
+                size="lg"
+                animation="idle"
+              />
+            </div>
             <div className="flex items-center gap-3">
-              <div className="character-avatar w-14 h-14 text-3xl flex-shrink-0">
-                {profile.avatar || '🧙'}
-              </div>
               <div className="min-w-0 flex-1">
-                <p className="font-semibold text-white truncate">{user.name || user.email?.split('@')[0]}</p>
-                <p className="text-xs text-white/50 truncate">{profile.name || user.character}</p>
-                <div className="flex items-center gap-2 mt-1">
+                <p className="font-semibold text-white truncate text-center">{user.username || user.email?.split('@')[0]}</p>
+                <p className="text-xs text-white/50 truncate text-center">{profile.name || user.character}</p>
+                <div className="flex items-center gap-2 mt-1 justify-center">
                   <span className="badge-level text-[10px]">Lv.{user.level}</span>
                   <span className="badge-xp text-[10px]">{user.xp} XP</span>
                 </div>
